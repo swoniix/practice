@@ -1,0 +1,66 @@
+#include <iostream>
+using namespace std;
+class Elevator
+{
+  int UpFloor;
+  int LowerFloor;
+  int CallElev;
+  int CurrFloor;
+  bool OnOrOff;
+
+public:
+  Elevator(int upper, int lower)
+  {
+    UpFloor = upper;
+    LowerFloor = lower;
+    CurrFloor = lower;
+    OnOrOff = false;
+  }
+  void ElevOn()
+  {
+    OnOrOff = true;
+    cout << "Elevator is working." << endl;
+  }
+  void ElevOff()
+  {
+    OnOrOff = false;
+    cout << "Elevator is not working." << endl;
+  }
+  bool GetState()
+  {
+    return OnOrOff;
+  }
+  int GetCurrFl()
+  {
+    return CurrFloor;
+  }
+  void Call(int floor)
+  {
+    if (OnOrOff == false)
+    {
+      cout << "Elevator is not working!" << endl;
+      return;
+    }
+    if (floor < LowerFloor || floor > UpFloor)
+    {
+      cout << "Error/" << endl;
+      return;
+    }
+    if (floor > UpFloor || LowerFloor < floor)
+    {
+      cout << "Elevator is on " << CurrFloor << " moving to " << floor << endl;
+      CurrFloor = floor;
+      cout << "Elevator is on " << floor << endl;
+    }
+  }
+};
+int main()
+{
+  Elevator Lift(17, 1);
+  Lift.ElevOn();
+  Lift.Call(3);
+  Lift.Call(10);
+  Lift.Call(19);
+  Lift.ElevOff();
+  Lift.Call(1);
+}
